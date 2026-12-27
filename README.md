@@ -130,7 +130,8 @@ venv\Scripts\streamlit run app.py
 - Tarjan, R. E. (1972). *Depth-first search and linear graph algorithms.* SIAM Journal on Computing 1(2), 146–160.
 - Kesten, H. (1980). *The critical probability of bond percolation on the square lattice equals 1/2.* Communications in Mathematical Physics 74, 41–59.
 - Erdős, P., & Rényi, A. (1960). *On the evolution of random graphs.* Publications of the Mathematical Institute of the Hungarian Academy of Sciences 5, 17–61.
-- Tarjan, R. E. (1975). *Efficiency of a good but not linear set union algorithm.* Journal of the ACM 22(2), 215–225 (Union-Find).
+- Tarjan, R. E. (1975). *Efficiency of a good but not linear set union algorithm.* Journal of the ACM 22(2), 215–225 (Union-Find: Vereinigung nach Größe mit Pfadkompression).
+- Tarjan, R. E., & van Leeuwen, J. (1984). *Worst-case analysis of set union algorithms.* Journal of the ACM 31(2), 245–281 (Union-Find: Vereinigung nach Rang mit Pfadhalbierung, die hier verwendete Fassung).
 
 Gebaut mit Streamlit, Plotly, NumPy und pandas.
 
