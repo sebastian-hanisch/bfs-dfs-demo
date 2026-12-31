@@ -22,8 +22,8 @@ PERC_SIDE = 20                                              # Seitenlänge der I
 MEM_SIDES = (6, 10, 14, 18, 22, 26, 30)                     # Seitenlängen im Speicher- und Aufwands-Sweep
 BIP_N, BIP_FACTORS, BIP_TRIALS = 144, (0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0), 50
 
-# --- Gemessene Werte (MEDIAN über 5 feste Instanzen, Seeds 100000-100004; alle Verfahren sind deterministisch, die Instanzen kommen aus Python-`random` mit festem Seed und ändern sich nie mit
-# --- einer Bibliotheksversion; 2026-09-27, alle Werte über ev.* nachgerechnet, s. tests/test_claims.py) ---
+# --- Gemessene Werte (MEDIAN über 5 feste Instanzen, Seeds 100000-100004; alle Verfahren sind deterministisch, die Instanzen kommen aus Python-`random` mit festem Seed, unabhängig von
+# --- der numpy-Version; 2026-09-27, alle Werte über ev.* nachgerechnet, s. tests/test_claims.py) ---
 # ZERFALL (20 x 20 = 400 Knoten): größte Komponente je gesperrtem Anteil der Straßen. Raster: 97 % bei 30 % gesperrt, 85 % bei 40 %, 59 % bei 50 %, 10 % bei 60 %, 4 % bei 70 %; Schwelle (Median fällt unter
 #   50 %) bei rund 51 %: Bond-Perkolation auf dem Quadratgitter, kritischer Wert 1/2 (Kesten 1980). Zufallsgraph mit derselben Kantenzahl: 91 / 87 / 79 / 60 / 16 %, Schwelle bei rund 63 %; er behält
 #   seine Riesenkomponente länger, ist aber selbst ungesperrt nicht zusammenhängend (98 % der Knoten in der größten Komponente).
@@ -52,7 +52,7 @@ PRESET_HELP = {
                          "(Schritt 3 zeigt die ganze Kurve).",
     "Netz zerfallen": "14 × 14 Kreuzungen, 70 % der Straßen gesperrt: 88 Komponenten, die größte hat nur 9 Knoten (4.6 %); man kommt von fast keiner Kreuzung mehr zu einer anderen.",
     "Zufallsgraph, gleiche Kantenzahl": "Dieselben 400 Knoten und 380 Kanten wie bei „Nahe der Schwelle“, aber die Kanten verbinden beliebige Paare: die größte Komponente hat 298 Knoten (74.5 %), das Netz ist nicht bipartit (ein ungerader Kreis der Länge 9). "
-                                        "Der Zufallsgraph behält seine Riesenkomponente bis zu einem Sperranteil von rund 63 %, das Raster verliert sie schon bei rund 51 %.",
+                                        "Beim Zufallsgraph enthält die größte Komponente im Median bis zu einem Sperranteil von rund 63 % mehr als die Hälfte der Knoten, beim Raster bis rund 51 %.",
     "Tiefensuche: der Stapel wächst": "20 × 20 Kreuzungen, keine Sperren, feste Nachbarreihenfolge: die Tiefensuche läuft einen Schlangenpfad durch das ganze Raster, ihr Stapel enthält am Ende alle 400 Knoten, die Warteschlange der Breitensuche "
                                        "nie mehr als 20. Beide zählen 1920 Elementarschritte (n + 2 m).",
     "Tiefensuche, gemischte Reihenfolge": "Dasselbe Raster, aber die Nachbarn jedes Knotens in zufälliger Reihenfolge: der Stapel der Tiefensuche wird kürzer (278 statt 400), bleibt aber gegen 21 Plätze der Breitensuche gewaltig. Die Ebenen der Breitensuche "

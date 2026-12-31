@@ -68,7 +68,7 @@ st.markdown(
 **durchmustern**: Was ist von hier aus erreichbar, in welche getrennten Teile zerfällt das Netz, wo liegen Kreise?
 
 Die **Breitensuche** (BFS) geht ebenenweise vom Start aus: erst alle Nachbarn, dann deren Nachbarn. Die **Tiefensuche** (DFS) folgt einem Weg, bis es nicht mehr weitergeht, und kehrt dann um. Beide finden
-dieselben Komponenten - aber sie merken sich sehr Verschiedenes. Hier wird gemessen, was das kostet, wie schnell ein Netz beim Sperren von Straßen zerfällt und wann es sich zweifärben lässt (bipartit).
+dieselben Komponenten - aber auf dem Straßenraster merken sie sich sehr verschieden viel. Hier wird gemessen, was das kostet, wie schnell ein Netz beim Sperren von Straßen zerfällt und wann es sich zweifärben lässt (bipartit).
 """
 )
 st.caption(
@@ -147,7 +147,7 @@ if step == 1:
     n_ev = b.size
     if n_ev > 1:
         ss["search_k"] = n_ev if "search_k" not in ss else min(max(1, int(ss["search_k"])), n_ev)       # zuerst der ganze Lauf; ein Preset leert den Regler wieder
-        k = st.slider("Entdeckte Knoten", 1, n_ev, key="search_k", help="Wie viele Knoten sind schon entdeckt? Die Breitensuche und die Tiefensuche sind beide bei diesem Schritt gezeigt (die Tiefensuche entdeckt ebenso viele Knoten, aber andere).")
+        k = st.slider("Entdeckte Knoten", 1, n_ev, key="search_k", help="Wie viele Knoten sind schon entdeckt? Die Breitensuche und die Tiefensuche sind beide bei diesem Schritt gezeigt (die Tiefensuche entdeckt ebenso viele Knoten, unterwegs meist andere).")
     else:
         k = 1
         st.info("Der Start ist ein einzelner, abgetrennter Knoten: es gibt nichts zu durchmustern.")
@@ -204,7 +204,7 @@ elif step == 3:
         t3.metric("Ungesperrt zusammenhängend?", f"{rows_p[0]['grid'][0] * 100:.0f} % / {rows_p[0]['random'][0] * 100:.0f} %", delta="Raster / Zufallsgraph", delta_color="off")
         st.caption(
             "Blaue Linie: der gesperrte Anteil in der Seitenleiste. Band = 10. bis 90. Perzentil über die 5 festen Instanzen. Der Wert 1/2 für das unendliche Quadratgitter ist ein Satz (Kesten 1980); "
-            "im endlichen, gestörten Netz ist der Übergang glatter, und die gemessene Schwelle liegt etwas darüber. Der Zufallsgraph verliert seine Riesenkomponente erst später, ist aber auch ohne Sperren nicht zusammenhängend (einzelne Knoten ohne Straße)."
+            "im endlichen, gestörten Netz ist der Übergang glatter, und die gemessene Schwelle liegt nahe 1/2. Der Zufallsgraph verliert seine Riesenkomponente erst später, ist aber auch ohne Sperren nicht zusammenhängend (einzelne Knoten ohne Straße)."
         )
 else:
     st.markdown("#### Speicher: Warteschlange gegen Stapel")
@@ -222,7 +222,7 @@ else:
             st.caption(
                 f"Median über 5 feste Instanzen je Größe, mit den übrigen Einstellungen der Seitenleiste (gesperrt {settings.blocked * 100:.0f} %, {C.NETTYPE_LABELS[settings.nettype]}, Start: {C.START_LABELS[settings.start]}). "
                 f"Beim größten Netz (n = {rows_m[-1]['n']}): Warteschlange {rows_m[-1]['bfs']:.0f}, Stapel {rows_m[-1]['dfs']:.0f}, Faktor {rows_m[-1]['ratio']:.1f}. "
-                "Auf dem Straßenraster bleibt die Warteschlange bei etwa der Seitenlänge, der Stapel wächst mit der Knotenzahl; im Zufallsgraph wachsen beide mit n."
+                "Zum Vergleich der Standardfall (30 % gesperrt, feste Reihenfolge, Start in der größten Komponente): Auf dem Straßenraster bleibt die Warteschlange bei etwa der Seitenlänge, der Stapel wächst mit der Knotenzahl; im Zufallsgraph wachsen beide mit n."
             )
     st.markdown("#### Ist das Netz bipartit?")
     if a.bip_ok:
@@ -277,7 +277,7 @@ Rückwärtskante zu einem Vorfahren. Aufwand $O(n_s + m_s)$; der Stapel enthält
 gemeinsamen Vorfahren einen ungeraden Kreis.
 
 **Zerfall des Netzes (Perkolation).** Bleibt jede Kante des unendlichen Quadratgitters mit Wahrscheinlichkeit $p$ erhalten, gibt es genau für $p>1/2$ eine unendliche Komponente (Kesten 1980); der Zufallsgraph $G(n,m)$
-hat eine Riesenkomponente, sobald der mittlere Grad $2m/n$ größer als 1 ist (Erdős und Rényi 1960).
+hat für große $n$ mit hoher Wahrscheinlichkeit eine Riesenkomponente, sobald der mittlere Grad $2m/n$ größer als 1 ist (Erdős und Rényi 1960).
 
 **Literatur.** Moore, E. F. (1959). *The shortest path through a maze.* Proceedings of an International Symposium on the Theory of Switching (1957), Part II, Harvard University Press, 285-292. Tarjan, R. E. (1972).
 *Depth-first search and linear graph algorithms.* SIAM Journal on Computing 1(2), 146-160. Kesten, H. (1980). *The critical probability of bond percolation on the square lattice equals 1/2.* Communications in Mathematical Physics 74, 41-59.

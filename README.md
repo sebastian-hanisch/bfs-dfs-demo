@@ -17,7 +17,7 @@ Erstes Stück (Wurzel) der **Graphen-und-Netzwerke-Reihe** der "Konzepte"-Reihe 
  └─ 11 Bandbreite ─ 12 Bandbreite von G(n,k,b) und Cliquenüberdeckung         [gebaut: bandbreite-demo, cliquenbandbreite-demo]
 ```
 
-Ergebnis in Kürze: **Breiten- und Tiefensuche finden dieselben Komponenten und kosten dasselbe (n + 2 m Elementarschritte), aber die Tiefensuche stapelt auf einem Straßenraster bis zu allen Knoten, während die Warteschlange der Breitensuche bei etwa der Seitenlänge bleibt – im Zufallsgraph ist der Unterschied dagegen klein.** Ohne Sperren enthält der Stapel der Tiefensuche alle n Knoten (ein Schlangenpfad), die Warteschlange 6 bis 30 (Seitenlänge 6 bis 30); mit 30 % gesperrten Straßen ist der Stapel 3.3- bis 15.3-mal so groß, im Zufallsgraph nur 1.5- bis 1.9-mal. Ein Straßenraster **zerfällt schlagartig** bei rund 51 % gesperrter Straßen (die größte Komponente fällt von 85 % bei 40 % gesperrt auf 10 % bei 60 %; der Satz von Kesten nennt 1/2 für das unendliche Quadratgitter); ein Zufallsgraph mit derselben Kantenzahl behält seine Riesenkomponente länger (Schwelle bei rund 63 %), ist aber schon ungesperrt nicht zusammenhängend (98 % der Knoten in der größten Komponente).
+Ergebnis in Kürze: **Breiten- und Tiefensuche finden dieselben Komponenten und kosten dasselbe (n + 2 m Elementarschritte), aber die Tiefensuche stapelt auf einem Straßenraster bei fester Nachbarreihenfolge bis zu allen Knoten, während die Warteschlange der Breitensuche ohne Sperren und bei Start in einer Ecke bei der Seitenlänge bleibt – im Zufallsgraph ist der Unterschied dagegen klein.** Ohne Sperren, bei fester Nachbarreihenfolge und Start in einer Ecke, enthält der Stapel der Tiefensuche alle n Knoten (ein Schlangenpfad), die Warteschlange 6 bis 30 (Seitenlänge 6 bis 30); mit 30 % gesperrten Straßen ist der Stapel 3,3- bis 15,3-mal so groß, im Zufallsgraph nur 1,5- bis 1,9-mal. Ein Straßenraster **zerfällt schlagartig** bei etwa 50 % gesperrter Straßen (20 × 20, fünf Instanzen: 51 %; die größte Komponente fällt von 85 % bei 40 % gesperrt auf 10 % bei 60 %; der Satz von Kesten nennt 1/2 für das unendliche Quadratgitter); ein Zufallsgraph mit derselben Kantenzahl behält seine Riesenkomponente länger (Schwelle bei rund 63 %), ist aber schon ungesperrt nicht zusammenhängend (98 % der Knoten in der größten Komponente).
 
 ## Warum dieses Problem
 
@@ -28,24 +28,24 @@ Vor jeder Netzoptimierung steht die Durchmusterung: erreichen alle Kunden das De
 | Hypothese (aus dem Plan) | Ergebnis |
 |---|---|
 | **H1** Breiten- und Tiefensuche finden dieselben Komponenten. | ✅ Bestätigt (Satz, im Test auf 169 Instanzen gegen networkx, dazu Union-Find in allen vier Stufen). |
-| **H2** Der Stapel der Tiefensuche ist auf dem Raster viel größer als die Warteschlange der Breitensuche. | ✅ **Bestätigt für das Raster** (ohne Sperren: Stapel = n, Warteschlange 6 bis 30; mit 30 % gesperrt Faktor 3.3 bis 15.3). ❌ **Nicht für den Zufallsgraph:** dort ist der Faktor nur 1.5 bis 1.9, beide Speicher wachsen mit n. Eine gemischte Nachbarreihenfolge verkürzt den Stapel (20 × 20: 278 statt 400), ändert den Befund nicht. |
-| **H3** Union-Find braucht für die Komponenten weniger oder mehr Schritte als die Suche (offen). | Im Zählmaß dieser Demo braucht Union-Find (Rang + Pfadhalbierung) das 0.72- bis 0.81-Fache der Suche (30 % gesperrt), das naive Union-Find das 1.5- bis 7.6-Fache. Das sagt etwas über die Zählweise (Kante ansehen gegen Zeigerschritt), nicht über die Laufzeit. |
-| **H4** Ein Raster zerfällt bei etwa 50 % gesperrter Straßen (Bond-Perkolation). | ✅ Bestätigt: Schwelle bei rund 51 % (20 × 20, Median unter 50 %); im endlichen, gestörten Netz ist der Übergang glatter als der Satz für das unendliche Gitter. |
+| **H2** Der Stapel der Tiefensuche ist auf dem Raster viel größer als die Warteschlange der Breitensuche. | ✅ **Bestätigt für das Raster** (ohne Sperren: Stapel = n, Warteschlange 6 bis 30; mit 30 % gesperrt Faktor 3,3 bis 15,3). ❌ **Nicht für den Zufallsgraph:** dort ist der Faktor nur 1,5 bis 1,9, beide Speicher wachsen mit n. Eine gemischte Nachbarreihenfolge verkürzt den Stapel (20 × 20 ohne Sperren, Seed 35: 278 statt 400; bei 30 % Sperrung Faktor bis 9,4 statt 15,3), die Richtung bleibt. |
+| **H3** Union-Find braucht für die Komponenten weniger oder mehr Schritte als die Suche (offen). | Im Zählmaß dieser Demo braucht Union-Find (Rang + Pfadhalbierung) das 0,72- bis 0,81-Fache der Suche (30 % gesperrt), das naive Union-Find das 1,5- bis 7,6-Fache. Das sagt etwas über die Zählweise (Kante ansehen gegen Zeigerschritt), nicht über die Laufzeit. |
+| **H4** Ein Raster zerfällt bei etwa 50 % gesperrter Straßen (Bond-Perkolation). | ✅ Bestätigt: Schwelle bei etwa 50 % (20 × 20, Median unter 50 %; fünf Instanzen: 51 %); im endlichen, gestörten Netz ist der Übergang glatter als der Satz für das unendliche Gitter. |
 | **H5** Ein Zufallsgraph mit derselben Kantenzahl behält die Riesenkomponente länger. | ✅ Bestätigt: Schwelle rund 63 % gegen 51 %; er verliert sie ganz erst um 75 % (6 %). ⚠ Ungesperrt ist er nicht zusammenhängend (98 % in der größten Komponente), das Raster schon. |
 | **H6** Das Raster ist immer bipartit, der Zufallsgraph ab wenigen Kanten nicht. | ✅ Bestätigt: Raster in 20 Instanzen mit Sperren immer bipartit (Schachbrett); Zufallsgraph (144 Knoten) bei 0.25/0.5/0.75/1.0 Kanten je Knoten zu 100/76/6/0 % bipartit. |
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Median über 5 feste Instanzen (Seeds 100000–100004), Raster mit 20 × 20 Knoten im Zerfalls-Sweep; alle Verfahren sind deterministisch, die Instanzen kommen aus Python-`random` mit festem Seed (die Zahlen ändern sich nie mit einer Bibliotheksversion).
+Median über 5 feste Instanzen (Seeds 100000–100004), Raster mit 20 × 20 Knoten im Zerfalls-Sweep; alle Verfahren sind deterministisch, die Instanzen kommen aus Python-`random` mit festem Seed (unabhängig von der numpy-Version).
 
 | Frage | Ergebnis |
 |---|---|
-| **Stimmt das Verfahren?** | ✅ Komponenten aus Breitensuche, Tiefensuche und Union-Find (vier Stufen, mit und ohne gemischte Nachbarreihenfolge) == networkx auf 169 Instanzen (Raster und Zufallsgraph, Sperranteil 0 bis 100 %, n = 1 und 2, Kette, Stern, vollständiger Graph, Lehrbuchbeispiel); BFS-Ebenen == wenigste Kantenzahl; DFS: Klammerstruktur der Zeiten, nur Baum- und Rückwärtskanten, Zahl der Rückwärtskanten = m − n + c (zyklomatische Zahl), iterativ == rekursive Referenz; Bipartit-Test == networkx, der Zeuge ist immer ein Kreis ungerader Länge aus vorhandenen Kanten |
-| **Zerfall (Raster)** | Größte Komponente bei 30/40/50/60/70 % gesperrt: **97 / 85 / 59 / 10 / 4 %** der Knoten; Schwelle (Median unter 50 %) bei rund **51 %** |
+| **Stimmt das Verfahren?** | ✅ Komponenten aus Breitensuche, Tiefensuche und Union-Find (vier Stufen, mit und ohne gemischte Nachbarreihenfolge) == networkx auf 169 Instanzen (Raster, Zufallsgraph und Lehrbuchbeispiel, Sperranteil 0 bis 100 %) und auf zusätzlichen Sonderfällen (n = 1 und 2, Kette, Stern, vollständiger Graph); BFS-Ebenen == wenigste Kantenzahl; DFS: Klammerstruktur der Zeiten, nur Baum- und Rückwärtskanten, Zahl der Rückwärtskanten = m − n + c (zyklomatische Zahl), iterativ == rekursive Referenz; Bipartit-Test == networkx, der Zeuge ist immer ein Kreis ungerader Länge aus vorhandenen Kanten |
+| **Zerfall (Raster)** | Größte Komponente bei 30/40/50/60/70 % gesperrt: **97 / 85 / 59 / 10 / 4 %** der Knoten; Schwelle (Median unter 50 %) bei rund **51 %**; nahe der Schwelle stark instanzabhängig (über 100 Instanzen liegt der Median bei 50 % gesperrt deutlich unter 59 %) |
 | **Zerfall (Zufallsgraph, gleiche Kantenzahl)** | **91 / 87 / 79 / 60 / 16 %** bei 30/40/50/60/70 %; Schwelle bei rund **63 %**; bei 75 % gesperrt nur noch 6 % (Raster 4 %); ungesperrt 98 % |
 | **Speicher (ohne Sperren, feste Reihenfolge)** | Breitensuche 6/10/14/18/22/26/30 gegen Tiefensuche **n** (36 bis 900): der Stapel enthält alle Knoten (ein Schlangenpfad durch das Raster) |
-| **Speicher (30 % gesperrt)** | Raster: Warteschlange 7 bis 36, Stapel 22 bis 571, Faktor **3.3 bis 15.3**; Zufallsgraph Faktor **1.5 bis 1.9** |
-| **Aufwand (30 % gesperrt)** | Breiten- und Tiefensuche zählen beide **n + 2 m**; Union-Find (Rang + Pfadhalbierung) **0.72 bis 0.81** davon, naives Union-Find **1.5 bis 7.6**-mal (n = 36 bis 900) |
+| **Speicher (30 % gesperrt)** | Raster: Warteschlange 7 bis 36, Stapel 22 bis 571, Faktor **3,3 bis 15,3**; Zufallsgraph Faktor **1,5 bis 1,9** |
+| **Aufwand (30 % gesperrt)** | Breiten- und Tiefensuche zählen beide **n + 2 m**; Union-Find (Rang + Pfadhalbierung) **0,72 bis 0,81** davon, naives Union-Find **1,5 bis 7,6**-mal (n = 36 bis 900) |
 | **Bipartit** | Raster immer; Zufallsgraph (n = 144) bei 0.25/0.5/0.75/1.0 Kanten je Knoten zu **100 / 76 / 6 / 0 %** |
 
 Presets (9), alle mit den Zahlen in ihren Hilfetexten (`tests/test_presets.py`):
@@ -55,8 +55,8 @@ Presets (9), alle mit den Zahlen in ihren Hilfetexten (`tests/test_presets.py`):
 | Lehrbuchbeispiel | 9 Kreuzungen, Haus vom Nikolaus + Stichweg + einzelne Kreuzung: 3 Komponenten, m − n + c = 4 Rückwärtskanten, nicht bipartit (Dreieck) |
 | Standardfall (Voreinstellung) | 12 × 12, 30 % gesperrt (Seed 35): 185 Straßen, 4 Komponenten, größte 140 (97 %); Warteschlange höchstens 14, Stapel bis 91; 45 Rückwärtskanten |
 | Nahe der Schwelle | 20 × 20, 50 % gesperrt (Seed 27): 52 Komponenten, größte 237 von 400 (59 %) |
-| Netz zerfallen | 14 × 14, 70 % gesperrt: 88 Komponenten, größte nur 9 (4.6 %) |
-| Zufallsgraph, gleiche Kantenzahl | dieselben 400 Knoten und 380 Kanten, aber beliebige Paare: größte Komponente 298 (74.5 %), ungerader Kreis der Länge 9 |
+| Netz zerfallen | 14 × 14, 70 % gesperrt: 88 Komponenten, größte nur 9 (4,6 %) |
+| Zufallsgraph, gleiche Kantenzahl | dieselben 400 Knoten und 380 Kanten, aber beliebige Paare: größte Komponente 298 (74,5 %), ungerader Kreis der Länge 9 |
 | Tiefensuche: der Stapel wächst | 20 × 20 ohne Sperren: Stapel 400 (alle Knoten), Warteschlange 20, beide 1920 Schritte |
 | Tiefensuche, gemischte Reihenfolge | derselbe Fall, Nachbarn gemischt: Stapel 278 statt 400, Warteschlange 21, Ebenen 0 bis 38 |
 | Bipartit mit Zeugen-Kreis | Zufallsgraph mit 64 Knoten und 45 Kanten: Zweifärbung scheitert, ungerader Kreis der Länge 5 als Beweis |
@@ -77,12 +77,12 @@ Presets (9), alle mit den Zahlen in ihren Hilfetexten (`tests/test_presets.py`):
 
 ## Was nicht funktioniert hat / Grenzen
 
-- **Der Speichervorteil der Breitensuche gilt nur auf dem Raster.** Im Zufallsgraph (Expander) wachsen Warteschlange und Stapel beide mit n (Faktor 1.5 bis 1.9); "die Breitensuche spart Speicher" ist keine allgemeine Aussage.
+- **Der große Speichervorteil der Breitensuche zeigt sich von den beiden Netztypen nur auf dem Raster.** Bei 30 % Sperrung wachsen im Zufallsgraph (Expander) Warteschlange und Stapel beide mit n (Faktor 1,5 bis 1,9); "die Breitensuche spart Speicher" ist keine allgemeine Aussage.
 - **Die Aufwandsgleichheit von Breiten- und Tiefensuche ist eine Identität des Zählmaßes** (beide sehen jede Kante von beiden Enden), kein Messergebnis; der Unterschied Union-Find gegen Suche hängt an der Einheit "Kante ansehen gegen Zeigerschritt".
-- **Perkolation im endlichen Netz nur numerisch:** die Schwelle 1/2 gilt für das unendliche Quadratgitter (Kesten); hier zerfällt ein 20 × 20-Netz bei rund 51 %, mit glattem Übergang und breitem Band zwischen den Instanzen. Bei 50 % gesperrt ist die größte Komponente im Median 53 / 59 / 50 / 45 % (10 / 20 / 30 / 40 Knoten je Seite): mit der Größe nähert sich die Schwelle von oben der 1/2 (die Regler-Sweeps rechnen nur mit 20 × 20).
+- **Perkolation im endlichen Netz nur numerisch:** die Schwelle 1/2 gilt für das unendliche Quadratgitter (Kesten); hier zerfällt ein 20 × 20-Netz bei etwa 50 % (fünf Instanzen: 51 %), mit glattem Übergang und breitem Band zwischen den Instanzen. Bei 50 % gesperrt ist die größte Komponente im Median 53 / 59 / 50 / 45 % (10 / 20 / 30 / 40 Knoten je Seite); die gemessene Schwelle liegt nahe 1/2 (die Regler-Sweeps rechnen nur mit 20 × 20).
 - **Zufallsgraph mit derselben Kantenzahl:** ein Modellvergleich, kein Straßennetz; die Kanten sind beliebige Paare (lange Kanten auf der Karte).
 - **Ungerichtet, nur Raster und Zufallsgraph, Zufallssperren gleichverteilt:** Einbahnstraßen, Brücken, Zentralität, Hub-and-Spoke und skalenfreie Netze folgen in den nächsten Stücken; echte Ausfälle sind gehäuft.
-- **Synthetische Instanzen.** Keine echten Straßennetze; die Ergebnisse gelten für die erzeugten Netze und die gemessenen Größen (bis 900 Knoten).
+- **Synthetische Instanzen.** Keine echten Straßennetze; die Ergebnisse gelten für die erzeugten Netze und die gemessenen Größen (Speicher und Aufwand bis 900 Knoten).
 - **Ebenen sind keine Entfernungen:** die Breitensuche zählt Straßen, nicht Kilometer (Kürzeste-Wege-Linie).
 
 ## Befunde und Korrekturen gegenüber dem Plan
@@ -93,7 +93,7 @@ Presets (9), alle mit den Zahlen in ihren Hilfetexten (`tests/test_presets.py`):
 
 ## Tests
 
-`tests/test_algorithm.py` (16: Komponenten gegen networkx für alle Wege und beide Nachbarreihenfolgen, Sonderfälle, BFS-Ebenen, DFS-Klammerstruktur, Kantenklassen, zyklomatische Zahl, Bipartit-Zeuge, Buchführung, Lehrbuchbeispiel von Hand), `tests/test_scenario.py` (7), `tests/test_evaluation.py` (6), `tests/test_presets.py` (jede Zahl der Hilfetexte), `tests/test_claims.py` (jede README-Zahl über die echten Auswertungsfunktionen), `tests/test_app.py` (AppTest: Voreinstellung, jedes Preset, jeder Schritt für beide Instanzen und Netztypen, jede Position des Schritt-Reglers, Randwerte, Permalink-Grenzen, bedingte Regler, Berechnungen auf Abruf, Footer).
+`tests/test_algorithm.py` (16: Komponenten gegen networkx für alle Wege und beide Nachbarreihenfolgen, Sonderfälle, BFS-Ebenen, DFS-Klammerstruktur, Kantenklassen, zyklomatische Zahl, Bipartit-Zeuge, Buchführung, Lehrbuchbeispiel von Hand), `tests/test_scenario.py` (7), `tests/test_evaluation.py` (6), `tests/test_presets.py` (jede Zahl der Hilfetexte), `tests/test_claims.py` (README-Zahlen über die echten Auswertungsfunktionen), `tests/test_app.py` (AppTest: Voreinstellung, jedes Preset, jeder Schritt für beide Instanzen und Netztypen, jede Position des Schritt-Reglers, Randwerte, Permalink-Grenzen, bedingte Regler, Berechnungen auf Abruf, Footer).
 
 ```
 python -m pytest tests/ -v

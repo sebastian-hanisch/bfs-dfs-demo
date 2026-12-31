@@ -24,7 +24,7 @@ def test_percolation_grid_and_random_curves():
 
 
 def test_grid_median_at_half_blocked_falls_with_the_size():
-    """README: 53 / 59 / 50 / 45 % bei 10 / 20 / 30 / 40 Knoten je Seite (die Schwelle nähert sich mit der Größe von oben der 1/2)."""
+    """README: 53 / 59 / 50 / 45 % bei 10 / 20 / 30 / 40 Knoten je Seite (die gemessene Schwelle liegt nahe 1/2)."""
     vals = {side: round(ev.percolation_sweep(side, shares=(0.5,))[0]["grid"][0] * 100) for side in (10, 20, 30, 40)}
     assert vals == {10: 53, 20: 59, 30: 50, 40: 45}
 
