@@ -32,7 +32,7 @@ Vor jeder Netzoptimierung steht die Durchmusterung: erreichen alle Kunden das De
 | **H3** Union-Find braucht für die Komponenten weniger oder mehr Schritte als die Suche (offen). | Im Zählmaß dieser Demo braucht Union-Find (Rang + Pfadhalbierung) das 0,72- bis 0,81-Fache der Suche (30 % gesperrt), das naive Union-Find das 1,5- bis 7,6-Fache. Das sagt etwas über die Zählweise (Kante ansehen gegen Zeigerschritt), nicht über die Laufzeit. |
 | **H4** Ein Raster zerfällt bei etwa 50 % gesperrter Straßen (Bond-Perkolation). | ✅ Bestätigt: Schwelle bei etwa 50 % (20 × 20, Median unter 50 %; fünf Instanzen: 51 %); im endlichen, gestörten Netz ist der Übergang glatter als der Satz für das unendliche Gitter. |
 | **H5** Ein Zufallsgraph mit derselben Kantenzahl behält die Riesenkomponente länger. | ✅ Bestätigt: Schwelle rund 63 % gegen 51 %; er verliert sie ganz erst um 75 % (6 %). ⚠ Ungesperrt ist er nicht zusammenhängend (98 % in der größten Komponente), das Raster schon. |
-| **H6** Das Raster ist immer bipartit, der Zufallsgraph ab wenigen Kanten nicht. | ✅ Bestätigt: Raster in 20 Instanzen mit Sperren immer bipartit (Schachbrett); Zufallsgraph (144 Knoten) bei 0.25/0.5/0.75/1.0 Kanten je Knoten zu 100/76/6/0 % bipartit. |
+| **H6** Das Raster ist immer bipartit, der Zufallsgraph ab wenigen Kanten nicht. | ✅ Bestätigt: Raster in 20 Instanzen mit Sperren immer bipartit (Schachbrett); Zufallsgraph (144 Knoten) bei 0,25/0,5/0,75/1,0 Kanten je Knoten zu 100/76/6/0 % bipartit. |
 
 ## Befunde (gemessen, keine Behauptungen)
 
@@ -46,7 +46,7 @@ Median über 5 feste Instanzen (Seeds 100000–100004), Raster mit 20 × 20 Knot
 | **Speicher (ohne Sperren, feste Reihenfolge)** | Breitensuche 6/10/14/18/22/26/30 gegen Tiefensuche **n** (36 bis 900): der Stapel enthält alle Knoten (ein Schlangenpfad durch das Raster) |
 | **Speicher (30 % gesperrt)** | Raster: Warteschlange 7 bis 36, Stapel 22 bis 571, Faktor **3,3 bis 15,3**; Zufallsgraph Faktor **1,5 bis 1,9** |
 | **Aufwand (30 % gesperrt)** | Breiten- und Tiefensuche zählen beide **n + 2 m**; Union-Find (Rang + Pfadhalbierung) **0,72 bis 0,81** davon, naives Union-Find **1,5 bis 7,6**-mal (n = 36 bis 900) |
-| **Bipartit** | Raster immer; Zufallsgraph (n = 144) bei 0.25/0.5/0.75/1.0 Kanten je Knoten zu **100 / 76 / 6 / 0 %** |
+| **Bipartit** | Raster immer; Zufallsgraph (n = 144) bei 0,25/0,5/0,75/1,0 Kanten je Knoten zu **100 / 76 / 6 / 0 %** |
 
 Presets (9), alle mit den Zahlen in ihren Hilfetexten (`tests/test_presets.py`):
 
@@ -66,6 +66,7 @@ Presets (9), alle mit den Zahlen in ihren Hilfetexten (`tests/test_presets.py`):
 
 - **Instanz** (`bfd_scenario.py`): gestörtes Raster (Kreuzungen = Knoten, Straßen zwischen Nachbarn), ein Anteil der Straßen **ohne Rücksicht auf den Zusammenhang** gesperrt (genau `round(Anteil · Straßen)` Stück). **Zufallsgraph:** dieselbe Knoten- und Kantenzahl, die Kanten verbinden beliebige verschiedene Paare (einfacher Graph); die Karte dient nur der Anzeige. Lehrbuchbeispiel von Hand nachrechenbar.
 - **Breitensuche** (`bfd_algorithm.bfs`): Warteschlange; die Ebene ist die kleinste Kantenzahl vom Start. **Tiefensuche** (`dfs`): iterativ, der Stapel ist der Weg vom Start zum aktuellen Knoten (wie bei der rekursiven Fassung); Entdeckungs- und Abschlusszeiten auf einer gemeinsamen Uhr, Kantenklassen. **Komponenten:** je ein Suchlauf ab jedem noch nicht besuchten Knoten, oder Union-Find (`bfd_unionfind.py`, aus der Kruskal-Demo übernommen, vier Stufen). **Bipartit:** BFS-Zweifärbung, bei Scheitern ein ungerader Kreis über die Baumwege zum gemeinsamen Vorfahren.
+- **Speicher:** größte Zahl gleichzeitig in der Warteschlange bzw. im Stapel gehaltener Knoten. Die Besucht-Markierungen, die beide Suchen für die Knoten führen, zählen dabei nicht mit.
 - **Elementarschritte:** jeder abgearbeitete Knoten und jede von einem Ende angesehene Kante zählt 1 (n_besucht + 2 m_besucht); beim Union-Find jede Kante 1 plus die Zeigerschritte der Suchen in der Vereinigungsphase. Ein Näherungsmaß, keine Laufzeit.
 - **Startknoten:** Vorgabe "Größte Komponente" (ihr kleinster Knoten), damit die Suche nicht in einem kleinen abgetrennten Teil endet; Ecke, Mitte und gegenüberliegende Ecke sind wählbar.
 - **Schwelle:** der (linear interpolierte) gesperrte Anteil, an dem der Median der größten Komponente über die 5 festen Instanzen unter 50 % der Knoten fällt.

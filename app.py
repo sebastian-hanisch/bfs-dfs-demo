@@ -68,7 +68,7 @@ st.markdown(
 **durchmustern**: Was ist von hier aus erreichbar, in welche getrennten Teile zerfällt das Netz, wo liegen Kreise?
 
 Die **Breitensuche** (BFS) geht ebenenweise vom Start aus: erst alle Nachbarn, dann deren Nachbarn. Die **Tiefensuche** (DFS) folgt einem Weg, bis es nicht mehr weitergeht, und kehrt dann um. Beide finden
-dieselben Komponenten - aber auf dem Straßenraster merken sie sich sehr verschieden viel. Hier wird gemessen, was das kostet, wie schnell ein Netz beim Sperren von Straßen zerfällt und wann es sich zweifärben lässt (bipartit).
+dieselben Komponenten - aber auf dem Straßenraster halten Warteschlange und Stapel sehr verschieden viele Knoten bereit (die Besucht-Markierungen nicht mitgezählt). Hier wird gemessen, was das kostet, wie schnell ein Netz beim Sperren von Straßen zerfällt und wann es sich zweifärben lässt (bipartit).
 """
 )
 st.caption(
@@ -235,12 +235,12 @@ else:
         ss["bip_done"] = True
     if ss.get("bip_done"):
         st.plotly_chart(build_bipartite(_bipartite()), width="stretch", key="s4_bip")
-        st.caption(f"Je Punkt {C.BIP_TRIALS} Zufallsgraphen mit {C.BIP_N} Knoten und dem angegebenen Verhältnis Kanten zu Knoten. Ab etwa 0.75 Kanten je Knoten enthält fast jeder Zufallsgraph einen ungeraden Kreis; das Raster ist immer bipartit.")
+        st.caption(f"Je Punkt {C.BIP_TRIALS} Zufallsgraphen mit {C.BIP_N} Knoten und dem angegebenen Verhältnis Kanten zu Knoten. Ab etwa 0,75 Kanten je Knoten enthält fast jeder Zufallsgraph einen ungeraden Kreis; das Raster ist immer bipartit.")
 
 st.markdown("---")
 
 st.markdown("## 🎯 Was die Durchmusterung ergibt")
-st.caption("**Komponenten:** die getrennten Teile des Netzes. **Unabhängige Kreise** (zyklomatische Zahl): m − n + c, genau die Zahl der Rückwärtskanten der Tiefensuche. **Speicher:** größte Warteschlange bzw. größter Stapel.")
+st.caption("**Komponenten:** die getrennten Teile des Netzes. **Unabhängige Kreise** (zyklomatische Zahl): m − n + c, genau die Zahl der Rückwärtskanten der Tiefensuche. **Speicher:** größte Warteschlange bzw. größter Stapel; die Besucht-Markierungen, die beide Suchen für die Knoten führen, zählen dabei nicht mit.")
 r1, r2, r3, r4 = st.columns(4)
 r1.metric("Von hier erreichbar", f"{b.size} / {a.n}", delta=f"{a.reach_share * 100:.0f} % der Knoten", delta_color="off")
 r2.metric("Komponenten", a.c, delta=f"größte {a.largest_share * 100:.0f} %", delta_color="off")
